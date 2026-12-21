@@ -15,9 +15,5 @@ members = ["cli"]
 default-members = [".", "cli"]
 resolver = "3"
 
-[patch.crates-io]
-commkit = { path = "../commkit" }
-commkit-link-uart = { path = "../commkit-link-uart" }
-
 [dependencies]
-commkit-modbus = { path = "../commkit-modbus", version = "0.3.0" }
+commkit-modbus = { version = "0.3.0" }

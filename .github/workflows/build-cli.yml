@@ -42,58 +42,13 @@ jobs:
             binary: stp2s
             archive: tar.gz
 
-    defaults:
-      run:
-        working-directory: psu-stp2s
     env:
       BIN_DIR: target/${{ matrix.target }}/release
 
     steps:
-      # Cargo resolves the CommKit path dependencies beside the workspace.
       - name: Check out psu-stp2s
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          path: psu-stp2s
-          persist-credentials: false
-
-      - name: Check out commkit
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          repository: commkit-rs/commkit
-          ref: 17fc88ce9a45e21ea6b427a14b076c32e08d51cf
-          path: commkit
-          persist-credentials: false
-
-      - name: Check out commkit-link-uart
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          repository: commkit-rs/commkit-link-uart
-          ref: b098b21380c346db09c17c18e435a6e998b1273f
-          path: commkit-link-uart
-          persist-credentials: false
-
-      - name: Check out commkit-modbus
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          repository: commkit-rs/commkit-modbus
-          ref: 7c83eca5d11da78ce6f184eb4f8698587d46577e
-          path: commkit-modbus
-          persist-credentials: false
-
-      - name: Check out commkit-tp-modbus-rtu
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          repository: commkit-rs/commkit-tp-modbus-rtu
-          ref: cd91914e2b48cc82158b22ef7a8a78972cb4318e
-          path: commkit-tp-modbus-rtu
-          persist-credentials: false
-
-      - name: Check out commkit-hal-desktop
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          repository: commkit-rs/commkit-hal-desktop
-          ref: a7c3f5e8fc3f9bab22183ccdc4967775661f99ee
-          path: commkit-hal-desktop
           persist-credentials: false
 
       - name: Install stable Rust
@@ -122,7 +77,7 @@ jobs:
       - name: Upload ${{ matrix.platform }} archive
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          path: psu-stp2s/${{ env.ARCHIVE }}
+          path: ${{ env.ARCHIVE }}
           archive: false
           if-no-files-found: error
 

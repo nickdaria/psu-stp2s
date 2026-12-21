@@ -125,6 +125,8 @@ checksum = "8f7f11958434c85b6efac08f8299dc08bd263184ce080232e2168940cda4368e"
 [[package]]
 name = "commkit"
 version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "763ecf1f113cd428a4e330e34cff92287092dab8ad6a67e947a169517008b87e"
 dependencies = [
  "fugit",
 ]
@@ -132,6 +134,8 @@ dependencies = [
 [[package]]
 name = "commkit-hal-desktop"
 version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ed3d32fe9a411b3e5b9afab1a990b1f97109ac66c67155ddac6539de21a4f6a5"
 dependencies = [
  "commkit",
  "commkit-link-uart",
@@ -141,6 +145,8 @@ dependencies = [
 [[package]]
 name = "commkit-link-uart"
 version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "be83de47d0d1402f05a1e1f16caccb43ca4b1d7ccdf77db64a4214a768efb4a3"
 dependencies = [
  "commkit",
 ]
@@ -148,6 +154,8 @@ dependencies = [
 [[package]]
 name = "commkit-modbus"
 version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9729b55838f2613bd30df05d1f720f5f73445be707bf5206edc43812515d6637"
 dependencies = [
  "commkit",
 ]
@@ -155,6 +163,8 @@ dependencies = [
 [[package]]
 name = "commkit-tp-modbus-rtu"
 version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "72c8dff1d280f4845a0e2f589ffed743daf5aecc36da9eac6425c603fcca1a73"
 dependencies = [
  "commkit",
  "commkit-link-uart",

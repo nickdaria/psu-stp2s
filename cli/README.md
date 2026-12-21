@@ -1,7 +1,5 @@
 # stp2s CLI
 
-Keep the CommKit repositories `commkit`, `commkit-link-uart`, `commkit-hal-desktop`, `commkit-modbus` and `commkit-tp-modbus-rtu` alongside `psu-stp2s`.
-
 Build with `cargo build --release --bin stp2s` from the parent workspace. Use `target/release/stp2s.exe` on Windows or `target/release/stp2s` on Unix. Run `stp2s help` or `stp2s help set` for usage.
 
 ## Discover and monitor
