@@ -4,6 +4,8 @@ A `no_std` Rust driver and CLI for SKY TOPPOWER STP2S-based bench power supplies
 
 Tested on [this unit](https://www.amazon.com/dp/B0GT8YDYBD?ref_=ppx_hzsearch_conn_dt_b_fed_asin_title_1), but implements the model-reported scaling and feature flag reporting.
 
+<img src="resources/psu-image.png" alt="SKY TOPPOWER STP2S bench power supply" width="320">
+
 ## Rust
 
 Pass a CommKit `HoldingRegisters` client to `Stp2s::new`. The driver uses millivolts and milliamps.
