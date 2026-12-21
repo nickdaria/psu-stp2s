@@ -1,0 +1,25 @@
+[package]
+name = "psu-stp2s-cli"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Command-line control of SKY TOPPOWER STP2S bench power supplies"
+repository = "https://github.com/nickdaria/psu-stp2s"
+readme = "README.md"
+authors = ["Nick Daria <contact@nickdaria.com>"]
+categories = ["command-line-utilities", "hardware-support"]
+keywords = ["stp2s", "modbus", "power-supply", "serial", "cli"]
+
+[[bin]]
+name = "stp2s"
+path = "src/main.rs"
+
+[dependencies]
+psu-stp2s = { path = "..", version = "0.1.0" }
+commkit = { path = "../../commkit", version = "0.3.0" }
+commkit-link-uart = { path = "../../commkit-link-uart", version = "0.3.0" }
+commkit-hal-desktop = { path = "../../commkit-hal-desktop", version = "0.3.2", default-features = false }
+commkit-modbus = { path = "../../commkit-modbus", version = "0.3.0" }
+commkit-tp-modbus-rtu = { path = "../../commkit-tp-modbus-rtu", version = "0.3.0" }
+clap = { version = "4.5", features = ["derive"] }
+anyhow = "1"

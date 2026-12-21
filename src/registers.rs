@@ -1,0 +1,24 @@
+//! Literal V25 wire addresses. Power fields span two registers, high word first.
+pub const OUTPUT: u16 = 0x0001;
+pub const STATUS: u16 = 0x0002;
+pub const TEMPERATURE: u16 = 0x0003;
+pub const AUXILIARY: u16 = 0x0004;
+pub const PRECISION: u16 = 0x0005;
+pub const VOLTAGE: u16 = 0x0010;
+pub const CURRENT: u16 = 0x0011;
+pub const POWER: u16 = 0x0012;
+pub const MAX_VOLTAGE: u16 = 0x0014;
+pub const MAX_CURRENT: u16 = 0x0015;
+pub const MAX_POWER: u16 = 0x0016;
+pub const OVP_THRESHOLD: u16 = 0x0020;
+pub const OCP_THRESHOLD: u16 = 0x0021;
+pub const OPP_THRESHOLD: u16 = 0x0022;
+pub const VOLTAGE_SETPOINT: u16 = 0x0030;
+pub const CURRENT_LIMIT: u16 = 0x0031;
+pub const LOCK: u16 = 0x0040;
+pub const BEEP: u16 = 0x0041;
+pub const OVP: u16 = 0x0042;
+pub const OCP: u16 = 0x0043;
+pub const OPP: u16 = 0x0044;
+pub const NORMALLY_OPEN: u16 = 0x0045;
+pub const ADDRESS: u16 = 0x9999;

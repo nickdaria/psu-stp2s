@@ -1,0 +1,23 @@
+[package]
+name = "psu-stp2s"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "SKY TOPPOWER STP2S programmable power supply driver for commkit"
+repository = "https://github.com/nickdaria/psu-stp2s"
+readme = "README.md"
+authors = ["Nick Daria <contact@nickdaria.com>"]
+categories = ["embedded", "no-std", "hardware-support"]
+keywords = ["stp2s", "modbus", "power-supply", "embedded", "no-std"]
+
+[workspace]
+members = ["cli"]
+default-members = [".", "cli"]
+resolver = "3"
+
+[patch.crates-io]
+commkit = { path = "../commkit" }
+commkit-link-uart = { path = "../commkit-link-uart" }
+
+[dependencies]
+commkit-modbus = { path = "../commkit-modbus", version = "0.3.0" }
