@@ -1,6 +1,8 @@
 # psu-stp2s
 
-A `no_std` Rust driver and CLI for SKY TOPPOWER STP2S bench power supplies over USB serial (Modbus RTU).
+A `no_std` Rust driver and CLI for SKY TOPPOWER STP2S-based bench power supplies over USB serial (Modbus RTU) with commkit.
+
+Tested on [this unit](https://www.amazon.com/dp/B0GT8YDYBD?ref_=ppx_hzsearch_conn_dt_b_fed_asin_title_1), but implements the model-reported scaling and feature flag reporting.
 
 ## Rust
 
