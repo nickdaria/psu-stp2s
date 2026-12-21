@@ -1,0 +1,159 @@
+name: Build CLI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish releases for all four architectures
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: stp2s (${{ matrix.platform }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: win32-x64
+            runner: windows-2025
+            target: x86_64-pc-windows-msvc
+            binary: stp2s.exe
+            archive: zip
+          - platform: linux-x64
+            runner: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+            binary: stp2s
+            archive: tar.gz
+          - platform: macos-x64
+            runner: macos-15-intel
+            target: x86_64-apple-darwin
+            binary: stp2s
+            archive: tar.gz
+          - platform: macos-applesilicon
+            runner: macos-15
+            target: aarch64-apple-darwin
+            binary: stp2s
+            archive: tar.gz
+
+    defaults:
+      run:
+        working-directory: psu-stp2s
+    env:
+      BIN_DIR: target/${{ matrix.target }}/release
+
+    steps:
+      # Cargo resolves the CommKit path dependencies beside the workspace.
+      - name: Check out psu-stp2s
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          path: psu-stp2s
+          persist-credentials: false
+
+      - name: Check out commkit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: commkit-rs/commkit
+          ref: 17fc88ce9a45e21ea6b427a14b076c32e08d51cf
+          path: commkit
+          persist-credentials: false
+
+      - name: Check out commkit-link-uart
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: commkit-rs/commkit-link-uart
+          ref: b098b21380c346db09c17c18e435a6e998b1273f
+          path: commkit-link-uart
+          persist-credentials: false
+
+      - name: Check out commkit-modbus
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: commkit-rs/commkit-modbus
+          ref: 7c83eca5d11da78ce6f184eb4f8698587d46577e
+          path: commkit-modbus
+          persist-credentials: false
+
+      - name: Check out commkit-tp-modbus-rtu
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: commkit-rs/commkit-tp-modbus-rtu
+          ref: cd91914e2b48cc82158b22ef7a8a78972cb4318e
+          path: commkit-tp-modbus-rtu
+          persist-credentials: false
+
+      - name: Check out commkit-hal-desktop
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: commkit-rs/commkit-hal-desktop
+          ref: a7c3f5e8fc3f9bab22183ccdc4967775661f99ee
+          path: commkit-hal-desktop
+          persist-credentials: false
+
+      - name: Install stable Rust
+        run: rustup toolchain install stable --profile minimal --target ${{ matrix.target }}
+
+      - name: Build release CLI
+        run: cargo +stable build --locked --release --package psu-stp2s-cli --bin stp2s --target ${{ matrix.target }}
+
+      - name: Smoke-test CLI
+        shell: bash
+        run: "./$BIN_DIR/${{ matrix.binary }} --version"
+
+      - name: Name archive from the build commit
+        shell: bash
+        run: echo "ARCHIVE=psu-stp2s-${GITHUB_SHA:0:7}-${{ matrix.platform }}.${{ matrix.archive }}" >> "$GITHUB_ENV"
+
+      - name: Package Windows executable
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: Compress-Archive -LiteralPath "$env:BIN_DIR/${{ matrix.binary }}" -DestinationPath $env:ARCHIVE
+
+      - name: Package Unix executable with permissions
+        if: runner.os != 'Windows'
+        run: tar -czf "$ARCHIVE" -C "$BIN_DIR" "${{ matrix.binary }}"
+
+      - name: Upload ${{ matrix.platform }} archive
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          path: psu-stp2s/${{ env.ARCHIVE }}
+          archive: false
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Download the four release archives intact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: psu-stp2s-*
+          merge-multiple: true
+          skip-decompress: true
+
+      - name: Publish one release per architecture
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          shopt -s nullglob
+          archives=(psu-stp2s-"${GITHUB_SHA:0:7}"-*.zip psu-stp2s-"${GITHUB_SHA:0:7}"-*.tar.gz)
+          if (( ${#archives[@]} != 4 )); then
+            echo "::error::Expected four archives for $GITHUB_SHA"
+            exit 1
+          fi
+          for archive in "${archives[@]}"; do
+            tag="${archive%.tar.gz}"
+            tag="${tag%.zip}"
+            gh release create "$tag" "$archive" --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" --title "$tag" --notes "Built from $GITHUB_SHA."
+          done
